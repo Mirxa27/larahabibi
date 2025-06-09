@@ -34,6 +34,8 @@ class SendPushNotification implements ShouldQueue
      */
     public function handle()
     {
-        // TODO: Implement push notification logic
+        if (method_exists($this->user, 'sendFCMNotification')) {
+            $this->user->sendFCMNotification($this->data);
+        }
     }
 }

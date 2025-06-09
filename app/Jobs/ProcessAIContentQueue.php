@@ -32,6 +32,13 @@ class ProcessAIContentQueue implements ShouldQueue
      */
     public function handle()
     {
-        // TODO: Implement AI content processing logic
+        $service = app(\App\Services\AI\AIService::class);
+        $this->queueItem->markAsProcessing();
+        try {
+            $result = $service->generateContent($this->queueItem->content_type, $this->queueItem->parameters, $this->queueItem->context ?? []);
+            $this->queueItem->markAsCompleted($result['content'], $result['tokens_used'] ?? null);
+        } catch (\Exception $e) {
+            $this->queueItem->markAsFailed($e->getMessage());
+        }
     }
 }

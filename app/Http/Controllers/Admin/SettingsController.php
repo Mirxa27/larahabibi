@@ -13,8 +13,11 @@ class SettingsController extends Controller
      */
     public function getCurrencies(): JsonResponse
     {
-        // TODO: Implement logic to get currencies
-        return response()->json(['success' => true]);
+        $currencies = app(\App\Services\SettingsService::class)->get('supported_currencies', ['SAR']);
+        return response()->json([
+            'success' => true,
+            'data' => $currencies
+        ]);
     }
 
     /**
@@ -22,7 +25,12 @@ class SettingsController extends Controller
      */
     public function updateCurrencies(Request $request): JsonResponse
     {
-        // TODO: Implement logic to update currencies
+        $data = $request->validate([
+            'currencies' => 'required|array'
+        ]);
+
+        app(\App\Services\SettingsService::class)->set('supported_currencies', json_encode($data['currencies']), 'json');
+
         return response()->json(['success' => true]);
     }
 
@@ -31,8 +39,11 @@ class SettingsController extends Controller
      */
     public function getLanguages(): JsonResponse
     {
-        // TODO: Implement logic to get languages
-        return response()->json(['success' => true]);
+        $languages = app(\App\Services\SettingsService::class)->get('supported_languages', ['en']);
+        return response()->json([
+            'success' => true,
+            'data' => $languages
+        ]);
     }
 
     /**
@@ -40,7 +51,12 @@ class SettingsController extends Controller
      */
     public function updateLanguages(Request $request): JsonResponse
     {
-        // TODO: Implement logic to update languages
+        $data = $request->validate([
+            'languages' => 'required|array'
+        ]);
+
+        app(\App\Services\SettingsService::class)->set('supported_languages', json_encode($data['languages']), 'json');
+
         return response()->json(['success' => true]);
     }
 }

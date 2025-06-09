@@ -21,6 +21,7 @@
 </template>
 
 <script>
+import axios from 'axios'
 export default {
   data() {
     return {
@@ -32,13 +33,30 @@ export default {
   },
   methods: {
     async startConversation() {
-      // TODO: Implement API call to start conversation
+      try {
+        const res = await axios.post('/api/chat/start');
+        this.conversationId = res.data.conversation_id;
+        this.messages.push({ role: 'assistant', content: res.data.content });
+        this.suggestedActions = res.data.actions || [];
+      } catch (e) { console.error(e); }
     },
     async sendMessage() {
-      // TODO: Implement API call to send message
+      if (!this.newMessage) return;
+      const msg = this.newMessage;
+      this.messages.push({ role: 'user', content: msg });
+      this.newMessage = '';
+      try {
+        const res = await axios.post('/api/chat/message', { conversation_id: this.conversationId, message: msg });
+        this.messages.push({ role: 'assistant', content: res.data.content });
+        this.suggestedActions = res.data.suggested_actions || [];
+      } catch (e) { console.error(e); }
     },
     async handleAction(action) {
-      // TODO: Implement API call to handle action
+      try {
+        const res = await axios.post('/api/chat/action', { conversation_id: this.conversationId, action: action.data });
+        this.messages.push({ role: 'assistant', content: res.data.content });
+        this.suggestedActions = res.data.suggested_actions || [];
+      } catch (e) { console.error(e); }
     },
   },
   mounted() {

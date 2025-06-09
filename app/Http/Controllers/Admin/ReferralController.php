@@ -14,8 +14,11 @@ class ReferralController extends Controller
      */
     public function getSettings(): JsonResponse
     {
-        // TODO: Implement logic to get referral settings
-        return response()->json(['success' => true]);
+        $settings = app(\App\Services\SettingsService::class)->get('referral_settings', []);
+        return response()->json([
+            'success' => true,
+            'data' => $settings
+        ]);
     }
 
     /**
@@ -23,7 +26,14 @@ class ReferralController extends Controller
      */
     public function updateSettings(Request $request): JsonResponse
     {
-        // TODO: Implement logic to update referral settings
+        $data = $request->validate([
+            'reward_amount' => 'required|numeric|min:0',
+            'currency' => 'required|string',
+            'enabled' => 'required|boolean'
+        ]);
+
+        app(\App\Services\SettingsService::class)->set('referral_settings', json_encode($data), 'json');
+
         return response()->json(['success' => true]);
     }
 

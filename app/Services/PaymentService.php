@@ -656,7 +656,20 @@ class PaymentService
 
     public function createInvoice(Booking $booking, string $gateway): ?string
     {
-        // TODO: Implement invoice creation
-        return null;
+        try {
+            $pdf = app('dompdf.wrapper');
+            $pdf->loadView('invoices.booking', ['booking' => $booking]);
+
+            $filename = 'invoices/booking_' . $booking->id . '_' . uniqid() . '.pdf';
+            \Illuminate\Support\Facades\Storage::put($filename, $pdf->output());
+
+            return \Illuminate\Support\Facades\Storage::url($filename);
+        } catch (\Exception $e) {
+            Log::error('Invoice generation failed', [
+                'booking_id' => $booking->id,
+                'error' => $e->getMessage()
+            ]);
+            return null;
+        }
     }
 }
