@@ -353,7 +353,32 @@ class AnalyticsService
 
     public function generateFinancialReport(int $hostId, string $startDate, string $endDate): array
     {
-        // TODO: Implement financial report generation
-        return [];
+        $bookings = Booking::where('host_id', $hostId)
+            ->where('payment_status', 'paid')
+            ->whereBetween('created_at', [$startDate, $endDate])
+            ->with('property')
+            ->get();
+
+        $totalEarnings = $bookings->sum('host_payout_amount');
+        $totalBookings = $bookings->count();
+
+        $propertyBreakdown = $bookings->groupBy('property_id')->map(function ($items) {
+            $property = $items->first()->property;
+            return [
+                'property_id' => $property->id,
+                'title' => $property->title,
+                'bookings' => $items->count(),
+                'earnings' => $items->sum('host_payout_amount'),
+            ];
+        })->values();
+
+        return [
+            'host_id' => $hostId,
+            'start_date' => $startDate,
+            'end_date' => $endDate,
+            'total_earnings' => $totalEarnings,
+            'total_bookings' => $totalBookings,
+            'property_breakdown' => $propertyBreakdown
+        ];
     }
 }

@@ -14,8 +14,11 @@ class ContentController extends Controller
      */
     public function getFeaturedCities(): JsonResponse
     {
-        // TODO: Implement logic to get featured cities
-        return response()->json(['success' => true]);
+        $cities = app(\App\Services\SettingsService::class)->get('featured_cities', []);
+        return response()->json([
+            'success' => true,
+            'data' => $cities
+        ]);
     }
 
     /**
@@ -23,7 +26,12 @@ class ContentController extends Controller
      */
     public function updateFeaturedCities(Request $request): JsonResponse
     {
-        // TODO: Implement logic to update featured cities
+        $data = $request->validate([
+            'cities' => 'required|array'
+        ]);
+
+        app(\App\Services\SettingsService::class)->set('featured_cities', json_encode($data['cities']), 'json');
+
         return response()->json(['success' => true]);
     }
 
@@ -32,8 +40,11 @@ class ContentController extends Controller
      */
     public function getSliders(): JsonResponse
     {
-        // TODO: Implement logic to get sliders
-        return response()->json(['success' => true]);
+        $sliders = app(\App\Services\SettingsService::class)->get('home_sliders', []);
+        return response()->json([
+            'success' => true,
+            'data' => $sliders
+        ]);
     }
 
     /**
@@ -41,7 +52,12 @@ class ContentController extends Controller
      */
     public function updateSliders(Request $request): JsonResponse
     {
-        // TODO: Implement logic to update sliders
+        $data = $request->validate([
+            'sliders' => 'required|array'
+        ]);
+
+        app(\App\Services\SettingsService::class)->set('home_sliders', json_encode($data['sliders']), 'json');
+
         return response()->json(['success' => true]);
     }
 }

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e2d4d50b916d469f82799284d94a7676",
+    "content-hash": "0c2a185d36ae17bb13d71501c29f17c0",
     "packages": [
         {
             "name": "apimatic/core",
@@ -4285,70 +4285,6 @@
                 "source": "https://github.com/jmespath/jmespath.php/tree/2.8.0"
             },
             "time": "2024-09-04T18:46:31+00:00"
-        },
-        {
-            "name": "myfatoorah/library",
-            "version": "2.2.8",
-            "source": {
-                "type": "git",
-                "url": "https://dev.azure.com/myfatoorahsc/Public-Repo/_git/Library",
-                "reference": "d276914fe0064147c798c59d9b05f75f7f575c4c"
-            },
-            "require": {
-                "ext-curl": "*",
-                "ext-json": "*",
-                "php": ">=7"
-            },
-            "require-dev": {
-                "phan/phan": "^5.4",
-                "phpcompatibility/php-compatibility": "*",
-                "phpstan/phpstan": "^1.10",
-                "phpunit/phpunit": "^9.5",
-                "squizlabs/php_codesniffer": "*"
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "autoload.php"
-                ],
-                "psr-4": {
-                    "MyFatoorah\\Library\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-3.0-only"
-            ],
-            "authors": [
-                {
-                    "name": "MyFatoorah Plugin Team",
-                    "email": "plugins@myfatoorah.com"
-                },
-                {
-                    "name": "Nermeen Shoman",
-                    "email": "nshoman@myfatoorah.com",
-                    "role": "Senior Software Engineer"
-                },
-                {
-                    "name": "Rasha Saeed",
-                    "email": "rsaeed@myfatoorah.com",
-                    "role": "Senior Software Engineer"
-                }
-            ],
-            "description": "MyFatoorah PHP Library",
-            "homepage": "https://myfatoorah.com/",
-            "keywords": [
-                "My Fatoorah",
-                "api",
-                "commerce",
-                "fatoorah",
-                "gateway",
-                "library",
-                "myfatoorah",
-                "payment",
-                "shipping"
-            ],
-            "time": "2024-09-07T10:26:01+00:00"
         },
         {
             "name": "nesbot/carbon",
@@ -12881,5 +12817,5 @@
         "php": "^8.2"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.2.0"
+    "plugin-api-version": "2.6.0"
 }

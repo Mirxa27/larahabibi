@@ -392,6 +392,11 @@ class HostService
 
     public function updatePricingRules(Property $property, array $rules): void
     {
-        // TODO: Implement pricing rule logic
+        $property->update([
+            'smart_pricing_enabled' => $rules['smart_pricing_enabled'] ?? $property->smart_pricing_enabled,
+            'seasonal_pricing' => $rules['seasonal_pricing'] ?? $property->seasonal_pricing,
+            'length_of_stay_pricing' => $rules['length_of_stay_pricing'] ?? $property->length_of_stay_pricing,
+            'special_offers' => $rules['special_offers'] ?? $property->special_offers,
+        ]);
     }
 }

@@ -32,6 +32,7 @@ class SendBookingDeclined implements ShouldQueue
      */
     public function handle()
     {
-        // TODO: Implement email sending logic
+        \Illuminate\Support\Facades\Mail::to($this->booking->user)
+            ->queue(new \App\Mail\BookingReminderEmail($this->booking, 'declined'));
     }
 }
