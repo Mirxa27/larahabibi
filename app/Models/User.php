@@ -249,6 +249,14 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Alias for reviews written by the user
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
      * Reviews received as host
      */
     public function reviewsReceived(): HasMany

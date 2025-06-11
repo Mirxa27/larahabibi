@@ -13,7 +13,7 @@ class DatabaseTest extends TestCase
     public function test_bookings_table_has_expected_columns()
     {
         $this->assertTrue(Schema::hasColumn('bookings', 'id'));
-        $this->assertTrue(Schema::hasColumn('bookings', 'nights'));
+        $this->assertTrue(Schema::hasColumn('bookings', 'total_nights'));
         $this->assertTrue(Schema::hasColumn('bookings', 'subtotal'));
     }
 }

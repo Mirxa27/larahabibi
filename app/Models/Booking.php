@@ -24,6 +24,7 @@ class Booking extends Model
         'adults',
         'children',
         'infants',
+        'guest_details',
         'price_per_night',
         'total_nights',
         'accommodation_total',
@@ -39,7 +40,7 @@ class Booking extends Model
         'status',
         'payment_status',
         'payment_method',
-        'transaction_id',
+        'payment_intent_id',
         'payment_details',
         'paid_at',
         'special_requests',
@@ -49,6 +50,7 @@ class Booking extends Model
         'cancellation_reason',
         'cancelled_by',
         'cancelled_at',
+        'confirmed_at',
         'refund_amount',
         'refund_status',
         'checked_in_at',
@@ -62,11 +64,13 @@ class Booking extends Model
         'check_in' => 'date',
         'check_out' => 'date',
         'payment_details' => 'array',
+        'guest_details' => 'array',
         'check_in_details' => 'array',
         'guest_agreed_to_rules' => 'boolean',
         'booked_via_sara' => 'boolean',
         'paid_at' => 'datetime',
         'cancelled_at' => 'datetime',
+        'confirmed_at' => 'datetime',
         'checked_in_at' => 'datetime',
         'checked_out_at' => 'datetime',
         'price_per_night' => 'float',
@@ -160,5 +164,18 @@ class Booking extends Model
     public function scopeActive($query)
     {
         return $query->whereIn('status', ['pending', 'accepted', 'completed']);
+    }
+
+    /**
+     * Provide backwards compatibility for tests expecting a `nights` attribute.
+     */
+    public function getNightsAttribute(): int
+    {
+        return $this->total_nights;
+    }
+
+    public function setNightsAttribute($value): void
+    {
+        $this->attributes['total_nights'] = $value;
     }
 }

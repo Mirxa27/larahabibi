@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::table('bookings', function (Blueprint $table) {
             if (!Schema::hasColumn('bookings', 'subtotal')) {
-                $table->decimal('subtotal', 10, 2)->after('nights')->default(0);
+                $table->decimal('subtotal', 10, 2)->default(0);
             }
             if (!Schema::hasColumn('bookings', 'cleaning_fee')) {
-                $table->decimal('cleaning_fee', 10, 2)->after('subtotal')->default(0);
+                $table->decimal('cleaning_fee', 10, 2)->default(0);
             }
             if (!Schema::hasColumn('bookings', 'service_fee')) {
-                $table->decimal('service_fee', 10, 2)->after('cleaning_fee')->default(0);
+                $table->decimal('service_fee', 10, 2)->default(0);
             }
         });
     }

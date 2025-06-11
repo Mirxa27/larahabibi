@@ -131,7 +131,8 @@ return new class extends Migration
         });
 
         // Admin UI preferences
-        Schema::create('admin_ui_preferences', function (Blueprint $table) {
+        if (!Schema::hasTable('admin_ui_preferences')) {
+            Schema::create('admin_ui_preferences', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->json('dashboard_layout')->nullable();
@@ -143,7 +144,8 @@ return new class extends Migration
             $table->timestamps();
             
             $table->unique('user_id');
-        });
+            });
+        }
     }
 
     /**

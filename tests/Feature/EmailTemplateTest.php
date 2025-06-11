@@ -85,7 +85,7 @@ class EmailTemplateTest extends TestCase
             'user_id' => $guest->id,
             'property_id' => $property->id,
             'total_amount' => 1500.00,
-            'nights' => 3,
+            'total_nights' => 3,
             'payment_method' => 'credit_card'
         ]);
 
@@ -113,7 +113,7 @@ class EmailTemplateTest extends TestCase
         $booking = Booking::factory()->completed()->create([
             'user_id' => $guest->id,
             'property_id' => $property->id,
-            'nights' => 2
+            'total_nights' => 2
         ]);
 
         $mailable = new ReviewRequestEmail($booking);

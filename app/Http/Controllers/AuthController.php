@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\ReferralService;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -15,10 +16,12 @@ use Illuminate\Validation\ValidationException;
 class AuthController extends Controller
 {
     protected $referralService;
+    protected $notificationService;
 
-    public function __construct(ReferralService $referralService)
+    public function __construct(ReferralService $referralService, NotificationService $notificationService)
     {
         $this->referralService = $referralService;
+        $this->notificationService = $notificationService;
     }
     /**
      * Handle user login
@@ -53,7 +56,7 @@ class AuthController extends Controller
         } elseif ($user->isHost()) {
             return redirect()->intended(route('host.dashboard'));
         } else {
-            return redirect()->intended(route('home'));
+            return redirect()->intended(route('dashboard'));
         }
     }
 
@@ -92,6 +95,9 @@ class AuthController extends Controller
         // Log the user in
         Auth::login($user);
 
+        // Send welcome notification
+        $this->notificationService->sendWelcomeNotification($user);
+
         // Redirect to home with success message
         $welcomeMessage = 'Welcome to HabibiStay! Your account has been created successfully.';
         if ($referralCode) {
@@ -99,7 +105,7 @@ class AuthController extends Controller
             $welcomeMessage .= " You've received ${$signupCredit} in referral credits!";
         }
 
-        return redirect()->route('home')->with('success', $welcomeMessage);
+        return redirect()->route('dashboard')->with('success', $welcomeMessage);
     }
 
     /**

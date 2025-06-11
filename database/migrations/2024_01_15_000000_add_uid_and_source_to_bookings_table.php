@@ -19,7 +19,8 @@ return new class extends Migration
             $table->string('source', 50)->default('direct')->after('status');
             
             // Add index for better performance on iCal sync operations
-            $table->index(['property_id', 'ical_uid']);
+            // The column is named 'uid', so use it for indexing
+            $table->index(['property_id', 'uid']);
             $table->index(['property_id', 'source']);
         });
     }
@@ -31,7 +32,7 @@ return new class extends Migration
     {
         Schema::table('bookings', function (Blueprint $table) {
             $table->dropIndex(['property_id', 'source']);
-            $table->dropIndex(['property_id', 'ical_uid']);
+            $table->dropIndex(['property_id', 'uid']);
             $table->dropColumn(['uid', 'source']);
         });
     }

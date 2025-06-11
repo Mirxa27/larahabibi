@@ -147,7 +147,7 @@ class UserProfileService
     public function uploadDocument(User $user, UploadedFile $file, string $documentType): string
     {
         $path = "users/{$user->id}/documents/{$documentType}";
-        $filename = uniqid() . '.' . $file->getClientOriginalExtension();
+        $filename = $file->hashName();
 
         $storedPath = Storage::disk('private')->putFileAs($path, $file, $filename);
 
