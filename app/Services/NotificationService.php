@@ -27,6 +27,7 @@ class NotificationService
     {
         try {
             $user->notify(new WelcomeNotification($user));
+            \Mail::to($user->email)->send(new \App\Mail\WelcomeEmail($user));
             Log::info('Welcome notification sent', ['user_id' => $user->id]);
         } catch (\Exception $e) {
             Log::error('Failed to send welcome notification', [

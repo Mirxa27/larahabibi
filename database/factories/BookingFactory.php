@@ -22,6 +22,7 @@ class BookingFactory extends Factory
     public function definition(): array
     {
         $property = Property::factory()->create();
+        $hostId = $property->user_id;
         $checkIn = fake()->dateTimeBetween('now', '+30 days');
         $checkOut = fake()->dateTimeBetween($checkIn, $checkIn->format('Y-m-d') . ' +7 days');
         $totalNights = $checkIn->diff($checkOut)->days;
@@ -33,6 +34,7 @@ class BookingFactory extends Factory
 
         return [
             'user_id' => User::factory(),
+            'host_id' => $hostId,
             'property_id' => $property->id,
             'check_in' => $checkIn,
             'check_out' => $checkOut,
