@@ -5,13 +5,12 @@ namespace App\Mail;
 use App\Models\User;
 use App\Models\Property;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class SpecialOfferEmail extends Mailable implements ShouldQueue
+class SpecialOfferEmail extends Mailable 
 {
     use Queueable, SerializesModels;
 

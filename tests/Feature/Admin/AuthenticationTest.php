@@ -14,8 +14,7 @@ class AuthenticationTest extends TestCase
     public function test_admin_can_login()
     {
         // Create an admin user
-        $admin = User::factory()->create([
-            'is_admin' => true,
+        $admin = User::factory()->admin()->create([
             'password' => bcrypt($password = 'password'),
         ]);
 
@@ -36,9 +35,7 @@ class AuthenticationTest extends TestCase
     public function test_non_admin_user_is_redirected_from_admin_area()
     {
         // Create a regular user
-        $user = User::factory()->create([
-            'is_admin' => false,
-        ]);
+        $user = User::factory()->create();
 
         // Act as this authenticated user
         $this->actingAs($user);

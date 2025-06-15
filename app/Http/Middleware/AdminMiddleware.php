@@ -33,8 +33,8 @@ class AdminMiddleware
                     'message' => 'Admin access required'
                 ], 403);
             }
-            
-            abort(403, 'Admin access required');
+
+            return redirect('/')->with('error', 'Admin access required');
         }
 
         return $next($request);

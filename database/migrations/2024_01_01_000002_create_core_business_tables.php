@@ -97,11 +97,9 @@ return new class extends Migration
             $table->string('postal_code', 20)->nullable();
             $table->decimal('latitude', 10, 8)->nullable();
             $table->decimal('longitude', 11, 8)->nullable();
-            if (DB::getDriverName() !== 'sqlite') {
-                $table->point('location')->nullable()->spatialIndex();
-            } else {
-                $table->point('location')->nullable();
-            }
+            // MariaDB requires spatially indexed columns to be NOT NULL.
+            // Avoid adding the spatial index to maintain compatibility.
+            $table->point('location')->nullable();
             $table->string('neighborhood')->nullable()->index();
             
             // House rules and policies
@@ -162,6 +160,7 @@ return new class extends Migration
             $table->integer('adults');
             $table->integer('children')->default(0);
             $table->integer('infants')->default(0);
+            $table->json('guest_details')->nullable();
             
             // Pricing breakdown
             $table->decimal('price_per_night', 10, 2);
@@ -186,11 +185,11 @@ return new class extends Migration
             
             // Payment information
             $table->enum('payment_status', [
-                'pending', 'authorized', 'partially_paid', 
+                'pending', 'authorized', 'partially_paid',
                 'paid', 'refunded', 'failed'
             ])->default('pending')->index();
             $table->string('payment_method')->nullable();
-            $table->string('transaction_id')->nullable()->index();
+            $table->string('payment_intent_id')->nullable()->index();
             $table->json('payment_details')->nullable();
             $table->timestamp('paid_at')->nullable();
             
@@ -204,6 +203,7 @@ return new class extends Migration
             $table->text('cancellation_reason')->nullable();
             $table->foreignId('cancelled_by')->nullable()->constrained('users');
             $table->timestamp('cancelled_at')->nullable();
+            $table->timestamp('confirmed_at')->nullable();
             $table->decimal('refund_amount', 10, 2)->nullable();
             $table->enum('refund_status', ['pending', 'processing', 'completed', 'failed'])->nullable();
             

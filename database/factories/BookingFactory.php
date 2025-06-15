@@ -22,22 +22,24 @@ class BookingFactory extends Factory
     public function definition(): array
     {
         $property = Property::factory()->create();
+        $hostId = $property->user_id;
         $checkIn = fake()->dateTimeBetween('now', '+30 days');
         $checkOut = fake()->dateTimeBetween($checkIn, $checkIn->format('Y-m-d') . ' +7 days');
-        $nights = $checkIn->diff($checkOut)->days;
+        $totalNights = $checkIn->diff($checkOut)->days;
         
-        $subtotal = $property->price_per_night * $nights;
+        $subtotal = $property->price_per_night * $totalNights;
         $cleaningFee = $property->cleaning_fee;
         $serviceFee = $subtotal * ($property->service_fee_percentage / 100);
         $totalAmount = $subtotal + $cleaningFee + $serviceFee;
 
         return [
             'user_id' => User::factory(),
+            'host_id' => $hostId,
             'property_id' => $property->id,
             'check_in' => $checkIn,
             'check_out' => $checkOut,
             'guests' => fake()->numberBetween(1, $property->accommodates),
-            'nights' => $nights,
+            'total_nights' => $totalNights,
             'subtotal' => $subtotal,
             'cleaning_fee' => $cleaningFee,
             'service_fee' => $serviceFee,
