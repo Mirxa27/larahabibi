@@ -23,9 +23,6 @@ use App\Http\Controllers\Api\MessagingController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
 
 // Admin routes
 Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
@@ -44,9 +41,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
 
 // Authentication routes
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', function () {
-        return view('profile');
-    })->name('profile');
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
 });
 
 require __DIR__.'/auth.php';
@@ -165,16 +160,16 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('admin.dashboard.index');
 
     // User Management
-    Route::get('/users', function () { return view('admin.users.index'); })->name('admin.users.index');
-    Route::get('/users/{user}', function () { return view('admin.users.show'); })->name('admin.users.show');
+    Route::get('/users', [\App\Http\Controllers\Admin\UserController::class, 'index'])->name('admin.users.index');
+    Route::get('/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'show'])->name('admin.users.show');
 
     // Property Management
-    Route::get('/properties', function () { return view('admin.properties.index'); })->name('admin.properties.index');
-    Route::get('/properties/{property}', function () { return view('admin.properties.show'); })->name('admin.properties.show');
+    Route::get('/properties', [\App\Http\Controllers\Admin\PropertyController::class, 'index'])->name('admin.properties.index');
+    Route::get('/properties/{property}', [\App\Http\Controllers\Admin\PropertyController::class, 'show'])->name('admin.properties.show');
 
     // Booking Management
-    Route::get('/bookings', function () { return view('admin.bookings.index'); })->name('admin.bookings.index');
-    Route::get('/bookings/{booking}', function () { return view('admin.bookings.show'); })->name('admin.bookings.show');
+    Route::get('/bookings', [\App\Http\Controllers\Admin\BookingController::class, 'index'])->name('admin.bookings.index');
+    Route::get('/bookings/{booking}', [\App\Http\Controllers\Admin\BookingController::class, 'show'])->name('admin.bookings.show');
 
     // Sara AI Configuration
     Route::prefix('sara')->name('sara.')->group(function () {
@@ -192,20 +187,20 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     });
 
     // Content Management
-    Route::get('/content', function () { return view('admin.content.index'); })->name('admin.content.index');
-    Route::get('/content/pages', function () { return view('admin.content.pages'); })->name('admin.content.pages');
-    Route::get('/content/sliders', function () { return view('admin.content.sliders'); })->name('admin.content.sliders');
+    Route::get('/content', [\App\Http\Controllers\Admin\ContentController::class, 'index'])->name('admin.content.index');
+    Route::get('/content/pages', [\App\Http\Controllers\Admin\ContentController::class, 'pages'])->name('admin.content.pages');
+    Route::get('/content/sliders', [\App\Http\Controllers\Admin\ContentController::class, 'sliders'])->name('admin.content.sliders');
 
     // Settings
-    Route::get('/settings', function () { return view('admin.settings.index'); })->name('admin.settings.index');
-    Route::get('/settings/payment-gateways', function () { return view('admin.settings.payment-gateways'); })->name('admin.settings.payment-gateways');
-    Route::get('/settings/currencies', function () { return view('admin.settings.currencies'); })->name('admin.settings.currencies');
-    Route::get('/settings/languages', function () { return view('admin.settings.languages'); })->name('admin.settings.languages');
+    Route::get('/settings', [\App\Http\Controllers\Admin\SettingsController::class, 'index'])->name('admin.settings.index');
+    Route::get('/settings/payment-gateways', [\App\Http\Controllers\Admin\SettingsController::class, 'paymentGateways'])->name('admin.settings.payment-gateways');
+    Route::get('/settings/currencies', [\App\Http\Controllers\Admin\SettingsController::class, 'currencies'])->name('admin.settings.currencies');
+    Route::get('/settings/languages', [\App\Http\Controllers\Admin\SettingsController::class, 'languages'])->name('admin.settings.languages');
 
     // Reports
-    Route::get('/reports', function () { return view('admin.reports.index'); })->name('admin.reports.index');
-    Route::get('/reports/revenue', function () { return view('admin.reports.revenue'); })->name('admin.reports.revenue');
-    Route::get('/reports/bookings', function () { return view('admin.reports.bookings'); })->name('admin.reports.bookings');
+    Route::get('/reports', [\App\Http\Controllers\Admin\ReportController::class, 'index'])->name('admin.reports.index');
+    Route::get('/reports/revenue', [\App\Http\Controllers\Admin\ReportController::class, 'revenue'])->name('admin.reports.revenue');
+    Route::get('/reports/bookings', [\App\Http\Controllers\Admin\ReportController::class, 'bookings'])->name('admin.reports.bookings');
 
     // Coupon Management
     Route::prefix('coupons')->name('coupons.')->group(function () {
@@ -230,17 +225,17 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
 
 // Host Routes (Web Interface)
 Route::prefix('host')->middleware(['auth', 'host'])->group(function () {
-    Route::get('/', function () { return view('host.dashboard'); })->name('host.dashboard');
-    Route::get('/dashboard', function () { return view('host.dashboard'); })->name('host.dashboard.index');
-    Route::get('/properties', function () { return view('host.properties.index'); })->name('host.properties.index');
-    Route::get('/properties/create', function () { return view('host.properties.create'); })->name('host.properties.create');
-    Route::get('/properties/{property}', function () { return view('host.properties.show'); })->name('host.properties.show');
-    Route::get('/properties/{property}/edit', function () { return view('host.properties.edit'); })->name('host.properties.edit');
-    Route::get('/bookings', function () { return view('host.bookings.index'); })->name('host.bookings.index');
-    Route::get('/calendar', function () { return view('host.calendar.index'); })->name('host.calendar.index');
-    Route::get('/earnings', function () { return view('host.earnings.index'); })->name('host.earnings');
-    Route::get('/financial-reports', function () { return view('host.reports.financial'); })->name('host.reports.financial');
-    Route::get('/channel-manager', function () { return view('host.channel-manager.index'); })->name('host.channel-manager.index');
+    Route::get('/', [\App\Http\Controllers\Host\DashboardController::class, 'index'])->name('host.dashboard');
+    Route::get('/dashboard', [\App\Http\Controllers\Host\DashboardController::class, 'index'])->name('host.dashboard.index');
+    Route::get('/properties', [\App\Http\Controllers\Host\PropertyController::class, 'index'])->name('host.properties.index');
+    Route::get('/properties/create', [\App\Http\Controllers\Host\PropertyController::class, 'create'])->name('host.properties.create');
+    Route::get('/properties/{property}', [\App\Http\Controllers\Host\PropertyController::class, 'show'])->name('host.properties.show');
+    Route::get('/properties/{property}/edit', [\App\Http\Controllers\Host\PropertyController::class, 'edit'])->name('host.properties.edit');
+    Route::get('/bookings', [\App\Http\Controllers\Host\BookingController::class, 'index'])->name('host.bookings.index');
+    Route::get('/calendar', [\App\Http\Controllers\Host\CalendarController::class, 'index'])->name('host.calendar.index');
+    Route::get('/earnings', [\App\Http\Controllers\Host\EarningController::class, 'index'])->name('host.earnings');
+    Route::get('/financial-reports', [\App\Http\Controllers\Host\FinancialReportController::class, 'index'])->name('host.reports.financial');
+    Route::get('/channel-manager', [\App\Http\Controllers\Host\ChannelManagerController::class, 'index'])->name('host.channel-manager.index');
 });
 
 // Additional routes can be added here as needed

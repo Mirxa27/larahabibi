@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Property;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
 
 class PropertyController extends Controller
@@ -12,19 +13,17 @@ class PropertyController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): JsonResponse
+    public function index(Request $request): View
     {
-        $properties = Property::with('owner')->latest()->paginate($request->input('per_page', 20));
-        return response()->json($properties);
+        return view('admin.properties.index');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Property $property): JsonResponse
+    public function show(Property $property): View
     {
-        $property->load('owner', 'amenities', 'images');
-        return response()->json($property);
+        return view('admin.properties.show', compact('property'));
     }
 
     /**

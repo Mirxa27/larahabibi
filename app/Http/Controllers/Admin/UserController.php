@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
 
 class UserController extends Controller
@@ -12,10 +13,9 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): JsonResponse
+    public function index(Request $request): View
     {
-        $users = User::latest()->paginate($request->input('per_page', 20));
-        return response()->json($users);
+        return view('admin.users.index');
     }
 
     /**
@@ -38,9 +38,9 @@ class UserController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(User $user): JsonResponse
+    public function show(User $user): View
     {
-        return response()->json($user);
+        return view('admin.users.show', compact('user'));
     }
 
     /**

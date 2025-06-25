@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use App\Models\ContentBlock;
+use Illuminate\View\View;
 
 class ContentController extends Controller
 {
@@ -19,6 +20,21 @@ class ContentController extends Controller
             'success' => true,
             'data' => $cities
         ]);
+    }
+
+    public function index(): View
+    {
+        return view('admin.content.index');
+    }
+
+    public function pages(): View
+    {
+        return view('admin.content.pages');
+    }
+
+    public function sliders(): View
+    {
+        return view('admin.content.sliders');
     }
 
     /**

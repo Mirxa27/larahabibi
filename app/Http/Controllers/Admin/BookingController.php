@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
 
 class BookingController extends Controller
@@ -12,19 +13,17 @@ class BookingController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): JsonResponse
+    public function index(Request $request): View
     {
-        $bookings = Booking::with('user', 'property')->latest()->paginate($request->input('per_page', 20));
-        return response()->json($bookings);
+        return view('admin.bookings.index');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Booking $booking): JsonResponse
+    public function show(Booking $booking): View
     {
-        $booking->load('user', 'property', 'host');
-        return response()->json($booking);
+        return view('admin.bookings.show', compact('booking'));
     }
 
     /**
